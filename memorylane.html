@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffcee6">
+  <title>Memory Lane</title>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap");
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffcee6, #e4f9ff);
+      height: 100vh;
+      overflow: hidden; /* BODY LOCKED */
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 2rem;
+
+      height: 100vh;              /* FULL SCREEN */
+      overflow-y: auto;           /* SCROLL ENABLED */
+      -webkit-overflow-scrolling: touch;
+
+      animation: pageEnter 0.8s ease forwards;
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .header h1 {
+      font-family: "Pacifico", cursive;
+      font-size: 3rem;
+      color: #ff4e91;
+    }
+
+    .header p {
+      margin-top: 1rem;
+      font-size: 1.2rem;
+      background: rgba(255,255,255,0.6);
+      padding: 1rem;
+      border-radius: 20px;
+    }
+
+    /* GALLERY */
+    .gallery {
+      position: relative;
+      height: 380px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .memory-card {
+      width: 260px;
+      height: 360px;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      position: absolute;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      box-shadow: 0 15px 35px rgba(255,105,180,0.4);
+    }
+
+    .memory-card.active {
+      opacity: 1;
+      transform: scale(1);
+      z-index: 1;
+    }
+
+    .memory-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .memory-caption {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      background: rgba(255,78,145,0.9);
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      font-size: 1.1rem;
+      transform: translateY(100%);
+      transition: transform 0.4s ease;
+    }
+
+    .memory-card.active .memory-caption {
+      transform: translateY(0);
+    }
+
+    /* CONTROL BUTTONS */
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      padding: 0.8rem 1.6rem;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(45deg,#ff6ec4,#7873f5);
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.08);
+    }
+
+    /* NAV */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2.5rem;
+      padding-bottom: 3rem; /* EXTRA SPACE FOR MOBILE */
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>Our Memory Lane</h1>
+    <p>
+      Hehe apner sathe amr spend kora kisu moment.
+      Many many thanks to your mom, that's why i got you 💖
+    </p>
+  </div>
+
+  <div class="gallery">
+
+    <div class="memory-card active">
+      <img src="1.jpg" class="memory-img">
+      <div class="memory-caption">Our first picture 💖</div>
+    </div>
+
+    <div class="memory-card">
+      <img src="2.jpeg" class="memory-img">
+      <div class="memory-caption">Our first date 💖</div>
+    </div>
+
+    <div class="memory-card">
+      <img src="3.jpg" class="memory-img">
+      <div class="memory-caption">Bou 💖</div>
+    </div>
+
+    <div class="memory-card">
+      <img src="4.jpg" class="memory-img">
+      <div class="memory-caption">Gajra 💖</div>
+    </div>
+
+    <div class="memory-card">
+      <img src="5.jpg" class="memory-img">
+      <div class="memory-caption">Pokkie 💖</div>
+    </div>
+
+    <div class="memory-card">
+      <img src="6.jpg" class="memory-img">
+      <div class="memory-caption">Flower 💖</div>
+    </div>
+
+    <div class="memory-card">
+      <img src="7.jpg" class="memory-img">
+      <div class="memory-caption">Kissy 💖</div>
+    </div>
+
+    <div class="memory-card">
+      <img src="8.jpg" class="memory-img">
+      <div class="memory-caption">Our last meet 💖</div>
+    </div>
+
+  </div>
+
+  <div class="controls">
+    <button class="btn" onclick="prev()">⬅ Previous</button>
+    <button class="btn" onclick="next()">Next ➡</button>
+  </div>
+
+  <div class="nav">
+    <button class="btn" onclick="location.href='index.html'">← Back</button>
+    <button class="btn" onclick="location.href='cake.html'">Next ✨</button>
+  </div>
+
+</div>
+
+<script>
+  const cards = document.querySelectorAll(".memory-card");
+  let current = 0;
+
+  function show(index) {
+    cards.forEach(card => card.classList.remove("active"));
+    cards[index].classList.add("active");
+  }
+
+  function next() {
+    current = (current + 1) % cards.length;
+    show(current);
+  }
+
+  function prev() {
+    current = (current - 1 + cards.length) % cards.length;
+    show(current);
+  }
+</script>
+
+</body>
+</html>
